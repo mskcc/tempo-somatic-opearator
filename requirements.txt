@@ -1,1 +1,1 @@
-voyager-sdk==0.1.0
+voyager-sdk @ git+https://github.com/mskcc/voyager-sdk@feature/integration
