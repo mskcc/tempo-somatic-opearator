@@ -158,7 +158,7 @@ class TempoSomatic(Operator):
             "aggregate": False,
             "assayType": "exome",
             "genome": None,
-            "workflows": "snv,sv,mutsig,lohhla,facets,msisensor,germSNV,germSV",
+            "workflows": "snv,sv,mutsig,lohhla,facets,qc,msisensor",
             "anonymizeFQ": True,
             "bamMapping": [
                 {
