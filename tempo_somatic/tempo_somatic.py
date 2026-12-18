@@ -53,12 +53,12 @@ class TempoSomatic(Operator):
         jobs = []
         for run in self.get_runs():
             cmo_sample_name = run.tags["cmoSampleName"]
+            tumor_or_normal = run.tags["tumorOrNormal"]
             target = run.tags["target"]
             bam = next(FileRepository.filter(metadata=f"cmoSampleName:{cmo_sample_name}", file_type="bam", file_group=self.tempo_file_group), None)
             bai = next(FileRepository.filter(metadata=f"cmoSampleName:{cmo_sample_name}", file_type="bai", file_group=self.tempo_file_group), None)
             if bam and bai:
-                tumorOrNormal = bam.metadata["tumorOrNormal"]
-                if tumorOrNormal == "Tumor":
+                if tumor_or_normal == "Tumor":
                     # Find paired normal
                     normal = self.find_normal(cmo_sample_name)
                     if normal:
@@ -72,13 +72,13 @@ class TempoSomatic(Operator):
                     # Find paired tumors
                     tumors = self.find_tumors(cmo_sample_name)
                     for tumor in tumors:
-                        tumor_bam = FileRepository.filter(metadata=f"cmoSampleName:{tumor}", file_type="bam",
-                                                          file_group=self.tempo_file_group)
-                        tumor_bai = FileRepository.filter(metadata=f"cmoSampleName:{tumor}", file_type="bai",
-                                                          file_group=self.tempo_file_group)
-                        job = self.create_job(target, cmo_sample_name, tumor_bam, tumor_bai, cmo_sample_name, bam, bai)
+                        tumor_bam = next(FileRepository.filter(metadata=f"cmoSampleName:{tumor}", file_type="bam",
+                                                          file_group=self.tempo_file_group), None)
+                        tumor_bai = next(FileRepository.filter(metadata=f"cmoSampleName:{tumor}", file_type="bai",
+                                                          file_group=self.tempo_file_group), None)
+                        job = self.create_job(target, tumor, tumor_bam, tumor_bai, cmo_sample_name, bam, bai)
                         jobs.append(job)
-        return jobs
+        return self.get_tempo_jobs(jobs)
 
 
     def _get_pairs_from_file(self):
@@ -118,6 +118,39 @@ class TempoSomatic(Operator):
         :return: list of tumor samples paired with the normal (empty if none)
         """
         return [t for n, t in self._get_pairs_from_file() if n == normal]
+
+    def get_tempo_jobs(self, tempo_inputs):
+        tempo_jobs = list()
+        for i, job in enumerate(tempo_inputs):
+            tumor_sample_name = job["pairing"][0]["tumor_id"]
+            normal_sample_name = job["pairing"][0]["normal_id"]
+
+            name = "Tempo Somatic (%s, %s) " % (normal_sample_name, tumor_sample_name)
+
+            tags = {
+                "sampleNameTumor": tumor_sample_name,
+                "sampleNameNormal": normal_sample_name
+            }
+            # pipeline = self.get_pipeline_id()
+            log_prefix = f"{tumor_sample_name}_{normal_sample_name}"
+            # log_directory = self.get_log_directory()
+            #if self.output_directory_prefix:
+            #    tags["output_directory_prefix"] = self.output_directory_prefix
+            tempo_jobs.append(
+                dict(
+                    app=self._pipeline["pipeline_id"],
+                    inputs=job,
+                    name=name,
+                    tags=tags,
+                    output_directory=os.environ.get("TEMPO_OUTPUT_DIRECTORY", None),
+                    log_prefix=log_prefix,
+                )
+            )
+        unique_jobs = []
+        for single_job in tempo_jobs:
+            if single_job not in unique_jobs:
+                unique_jobs.append(single_job)
+        return unique_jobs
 
     def create_job(self, target, tumor, tumor_bam, tumor_bai, normal, normal_bam, normal_bai):
         inputs = {

@@ -1,6 +1,6 @@
 {
     "pipeline": {
-        "pipeline_id": "aec9e770-e821-11f1-a2c9-a69087ab8fc9",
+        "pipeline_id": "9880de72-f8ae-11f1-b400-ca635cbed321",
         "pipeline_name": "Tempo Somatic",
         "pipeline_link": "git@github.com:sivkovic/tempo.git",
         "pipeline_version": "feature/voyager-iris-somatic",
@@ -17,6 +17,8 @@
         "args": [
             "igoRequestId"
         ],
-        "environment": {}
+        "environment": {},
+        "image_id": null,
+        "image_tag": null
     }
 }
