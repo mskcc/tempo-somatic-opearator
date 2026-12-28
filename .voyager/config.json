@@ -10,8 +10,8 @@
     },
     "operator": {
         "volumes": {
-            "/data1/core006/ccs_pipelines/tempo/voyager": {
-                "bind": "/data1/core006/ccs_pipelines/tempo/voyager",
+            "/data1/core006/tempo-somatic-test": {
+                "bind": "/data1/core006/tempo-somatic-test",
                 "mode": "ro"
             }
         },
