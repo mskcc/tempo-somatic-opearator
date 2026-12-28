@@ -19,7 +19,7 @@ def read_readme():
 
 setup(
     name="tempo-somatic",
-    version="0.4.3",
+    version="0.4.4",
     description="TempoSomatic Operator",
     long_description=read_readme(),
     long_description_content_type="text/markdown",

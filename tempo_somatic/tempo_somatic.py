@@ -5,7 +5,7 @@ from voyager_sdk.file_repository import FileRepository
 from voyager_sdk.protocols.processors.file_processor import FileProcessor
 
 TEMPO_FILE_GROUP = "1eb93702-1396-4950-89cd-4d6b63a17377"
-TEMPO_PAIRING_FILE = "/data1/core006/ccs_pipelines/tempo/voyager/sample_pairing.txt"
+TEMPO_PAIRING_FILE = "/data1/core006/tempo-somatic-test/test_pairing.txt"
 TEMPO_OUTPUT_DIRECTORY = "/data1/core006/tempo-somatic-test/v2"
 
 class TempoSomatic(Operator):
