@@ -9,6 +9,12 @@
         "nfcore": false
     },
     "operator": {
+        "volumes": {
+            "/data1/core006/ccs_pipelines/tempo/voyager": {
+                "bind": "/data1/core006/ccs_pipelines/tempo/voyager",
+                "mode": "ro"
+            }
+        },
         "operator_id": 173,
         "operator_name": "",
         "operator_version": "",
@@ -19,12 +25,6 @@
         ],
         "environment": {},
         "image_id": null,
-        "image_tag": null,
-        "volumes": {
-            "/data1/core006/ccs_pipelines/tempo/voyager": {
-                "bind": "/data1/core006/ccs_pipelines/tempo/voyager",
-                "mode": "ro"
-            }
-        }
+        "image_tag": null
     }
 }
