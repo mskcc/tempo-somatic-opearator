@@ -9,7 +9,7 @@
         "nfcore": false
     },
     "operator": {
-        "operator_id": null,
+        "operator_id": 173,
         "operator_name": "",
         "operator_version": "",
         "class_name": "TempoSomatic",
@@ -19,6 +19,12 @@
         ],
         "environment": {},
         "image_id": null,
-        "image_tag": null
+        "image_tag": null,
+        "volumes": {
+            "/data1/core006/ccs_pipelines/tempo/voyager": {
+                "bind": "/data1/core006/ccs_pipelines/tempo/voyager",
+                "mode": "ro"
+            }
+        }
     }
 }
